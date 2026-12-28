@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSI Fest Ramadan 2027 — Buy Local Go Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bsi-teal: #00A39D;
+      --bsi-teal-dark: #006B66;
+      --bsi-teal-deep: #004542;
+      --bsi-gold: #F8AD3C;
+      --bsi-gold-light: #FFF3DC;
+      --bsi-red: #D9383A;
+      --bg-light: #F5F9F9;
+      --surface: #FFFFFF;
+      --text-main: #142B2A;
+      --text-muted: #526B69;
+      --border-soft: rgba(0, 163, 157, 0.16);
+      --shadow-sm: 0 6px 20px rgba(0, 69, 66, 0.06);
+      --shadow-md: 0 14px 36px rgba(0, 69, 66, 0.10);
+      --shadow-lg: 0 24px 54px rgba(0, 69, 66, 0.15);
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 163, 157, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 88% 72%, rgba(248, 173, 60, 0.08) 0%, transparent 45%);
+    }
+
+    /* Islamic Geometric Subtle Background Overlay */
+    .islamic-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23007973' stroke-width='1.2'%3E%3Cpath d='M40 4L50 30L76 40L50 50L40 76L30 50L4 40L30 30Z'/%3E%3Crect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+      animation: slowDrift 60s linear infinite;
+    }
+
+    @keyframes slowDrift {
+      from { background-position: 0 0; }
+      to { background-position: 160px 160px; }
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bsi-teal), var(--bsi-gold));
+      z-index: 1001;
+      transition: width 0.15s ease-out;
+    }
+
+    /* Sticky Glassmorphic Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 24px;
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--bsi-teal-deep);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--bsi-teal), var(--bsi-teal-dark));
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-star {
+      color: var(--bsi-gold);
+      font-size: 1rem;
+      animation: pulseStar 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(12deg); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--bsi-teal-dark);
+      background: rgba(0, 163, 157, 0.12);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--bsi-teal-deep);
+    }
+
+    /* Section Base */
+    section.deck-slide {
+      padding: 100px 24px 80px;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 42px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--bsi-teal-dark);
+      background: rgba(0, 163, 157, 0.12);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--bsi-teal-deep);
+      margin-bottom: 12px;
+    }
+
+    .section-title span.gold {
+      color: var(--bsi-gold);
+    }
+
+    .section-title span.teal {
+      color: var(--bsi-teal);
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.16s; }
+    .stagger-3 { transition-delay: 0.24s; }
+    .stagger-4 { transition-delay: 0.32s; }
+
+    /* HERO SECTION */
+    .hero-slide {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 110px !important;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(248, 173, 60, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 10% 85%, rgba(0, 163, 157, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, #eef8f7 100%);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bsi-teal-dark);
+      margin-bottom: 22px;
+    }
+
+    .hero-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bsi-gold);
+      box-shadow: 0 0 0 4px rgba(248, 173, 60, 0.25);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--bsi-teal-deep);
+      margin-bottom: 18px;
+    }
+
+    .hero-title .highlight-box {
+      display: inline-block;
+      background: linear-gradient(120deg, var(--bsi-teal), var(--bsi-teal-dark));
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 14px;
+      margin-top: 6px;
+    }
+
+    .hero-title .highlight-gold {
+      color: var(--bsi-gold);
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-mini-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .hero-mini-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--bsi-teal);
+    }
+
+    .hero-mini-card .icon {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hero-mini-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--bsi-teal-deep);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--bsi-teal), var(--bsi-teal-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 163, 157, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 163, 157, 0.36);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--bsi-teal-deep);
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bsi-teal);
+      background: #f0faf9;
+    }
+
+    /* Hero Right Visual Collage */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-showcase-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(160deg, var(--bsi-teal-deep) 0%, var(--bsi-teal-dark) 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-showcase-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 173, 60, 0.35), transparent 70%);
+      top: -60px;
+      right: -60px;
+    }
+
+    .big-theme-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+
+    .big-theme-badge .buy {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #fff;
+    }
+
+    .big-theme-badge .go {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--bsi-gold);
+    }
+
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .hero-kpi .val {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--bsi-gold);
+      line-height: 1.1;
+    }
+
+    .hero-kpi .lbl {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+    }
+
+    .hero-ecosystem-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .hero-ecosystem-tags span {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* DNA & BIG IDEA */
+    .dna-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .dna-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dna-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .dna-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .dna-card.teal::before { background: var(--bsi-teal); }
+    .dna-card.gold::before { background: var(--bsi-gold); }
+    .dna-card.deep::before { background: var(--bsi-teal-deep); }
+
+    .dna-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .dna-card.teal .dna-tag { background: rgba(0, 163, 157, 0.12); color: var(--bsi-teal-dark); }
+    .dna-card.gold .dna-tag { background: var(--bsi-gold-light); color: #9E6200; }
+    .dna-card.deep .dna-tag { background: rgba(0, 69, 66, 0.12); color: var(--bsi-teal-deep); }
+
+    .dna-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .dna-flow {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dna-step {
+      background: var(--bg-light);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dna-outcome-banner {
+      background: linear-gradient(135deg, var(--bsi-teal-deep), var(--bsi-teal-dark));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dna-chain {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .dna-chain .arrow { color: var(--bsi-gold); }
+
+    .positioning-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .positioning-pills span {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .brand-collab-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .collab-box {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .collab-box .label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--bsi-teal);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .collab-box h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .collab-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* TARGET & POTENSIAL BISNIS + CAPAIAN 2026 */
+    .dark-band {
+      background: linear-gradient(155deg, #003A37 0%, #005B57 60%, #007973 100%);
+      color: #fff;
+    }
+
+    .dark-band .section-title { color: #fff; }
+    .dark-band .section-subtitle { color: rgba(255, 255, 255, 0.8); }
+    .dark-band .eyebrow { background: rgba(248, 173, 60, 0.2); color: var(--bsi-gold); }
+
+    .achievement-hero {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .achievement-amount {
+      font-size: clamp(1.8rem, 4vw, 3.1rem);
+      font-weight: 800;
+      color: var(--bsi-gold);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .achievement-noa {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .achievement-noa .num {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .cities-2026-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .city-2026-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 18px;
+      transition: var(--transition);
+    }
+
+    .city-2026-card:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-4px);
+    }
+
+    .city-2026-card .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .city-2026-card h4 { font-size: 1rem; font-weight: 800; color: #fff; }
+    .city-2026-card .mall { font-size: 0.78rem; color: rgba(255, 255, 255, 0.72); }
+    .city-2026-card .noa-pill {
+      background: rgba(248, 173, 60, 0.22);
+      color: var(--bsi-gold);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .city-2026-card .rp {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bsi-gold), #ffd27d);
+      border-radius: 999px;
+    }
+
+    .city-2026-card .meta {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.75);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* POTENSIAL BISNIS */
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .biz-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .biz-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .biz-phase {
+      display: inline-block;
+      background: var(--bsi-teal);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .biz-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--bsi-teal-deep);
+    }
+
+    .biz-list {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .biz-list li {
+      background: var(--bg-light);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      border-left: 3px solid var(--bsi-gold);
+    }
+
+    /* 4 PILAR INTERACTIVE TABS */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--bsi-teal);
+      color: var(--bsi-teal-deep);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--bsi-teal), var(--bsi-teal-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 163, 157, 0.25);
+    }
+
+    .tab-panel {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .product-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .product-chip {
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--bg-light);
+      color: var(--bsi-teal-deep);
+      border: 1px solid var(--border-soft);
+      transition: var(--transition);
+    }
+
+    .product-chip:hover {
+      background: var(--bsi-teal);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .product-chip.gold {
+      background: var(--bsi-gold-light);
+      color: #8E5600;
+      border-color: rgba(248, 173, 60, 0.4);
+    }
+
+    .subprogram-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .subprogram-box {
+      background: var(--bg-light);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .subprogram-box h4 {
+      color: var(--bsi-teal-dark);
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid rgba(0, 163, 157, 0.2);
+    }
+
+    .subprogram-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .subprogram-box ul li::before {
+      content: "✦ ";
+      color: var(--bsi-gold);
+    }
+
+    /* TALENT & USTADZ LINE UP */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .filter-pill.active {
+      background: var(--bsi-gold);
+      color: #fff;
+      border-color: var(--bsi-gold);
+    }
+
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .talent-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .talent-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--shadow-md);
+      border-color: var(--bsi-teal);
+    }
+
+    .talent-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .talent-card[data-type="music"] .talent-avatar {
+      background: linear-gradient(135deg, var(--bsi-teal), var(--bsi-teal-dark));
+    }
+
+    .talent-card[data-type="ustadz"] .talent-avatar {
+      background: linear-gradient(135deg, var(--bsi-gold), #D98200);
+    }
+
+    .talent-card h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--bsi-teal-deep);
+      margin-bottom: 4px;
+    }
+
+    .talent-card span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* SEGMENT TARGET */
+    .segment-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .segment-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .segment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--bsi-gold);
+    }
+
+    .segment-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    /* RUNDOWN HARIAN */
+    .rundown-wrapper {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .rundown-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .rundown-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-light);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border-left: 4px solid var(--bsi-teal);
+      transition: var(--transition);
+    }
+
+    .rundown-item.highlight {
+      background: var(--bsi-gold-light);
+      border-left-color: var(--bsi-gold);
+    }
+
+    .rundown-item:hover {
+      transform: translateX(4px);
+    }
+
+    .rundown-time {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--bsi-teal-dark);
+      min-width: 92px;
+    }
+
+    .rundown-act {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ROUTING PLAN 12 KOTA */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .venue-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .venue-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--bsi-teal);
+    }
+
+    .venue-week-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .w1 { background: rgba(0, 163, 157, 0.14); color: var(--bsi-teal-dark); }
+    .w2 { background: var(--bsi-gold-light); color: #9E6200; }
+    .w3 { background: rgba(0, 69, 66, 0.12); color: var(--bsi-teal-deep); }
+
+    .venue-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--bsi-teal-deep);
+      margin-bottom: 4px;
+    }
+
+    .venue-card .mall-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .venue-card .date-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--bsi-teal);
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* ZONA BOOTH & MERCHANDISE */
+    .booth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .booth-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .booth-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .booth-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      background: rgba(0, 163, 157, 0.12);
+    }
+
+    /* TIMELINE PRODUKSI & EVALUASI */
+    .timeline-table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    table.timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    .timeline-table th {
+      background: var(--bsi-teal-deep);
+      color: #fff;
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-table td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    .timeline-table tr:hover td {
+      background: #f5fbfa;
+    }
+
+    .period-badge {
+      display: inline-block;
+      background: var(--bsi-gold-light);
+      color: #8E5600;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .eval-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .eval-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .eval-card .emoji { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+    .eval-card h4 { font-size: 0.95rem; font-weight: 800; color: var(--bsi-teal-deep); }
+
+    /* FLOATING PRESENTATION CONTROLS */
+    .deck-controls {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 998;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 69, 66, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .deck-controls button {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .deck-controls button:hover {
+      background: var(--bsi-gold);
+      color: var(--bsi-teal-deep);
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0 8px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--bsi-teal-deep);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 40px 24px 90px;
+      text-align: center;
+    }
+
+    footer h3 {
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .pillar-grid,
+      .achievement-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .dna-grid,
+      .cities-2026-grid,
+      .biz-grid,
+      .booth-grid,
+      .brand-collab-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .segment-grid,
+      .week-grid,
+      .eval-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        left: 16px;
+        right: 16px;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        border-radius: 18px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--border-soft);
+        display: none;
+      }
+
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: block; }
+
+      .hero-highlights,
+      .dna-grid,
+      .cities-2026-grid,
+      .biz-grid,
+      .subprogram-cols,
+      .segment-grid,
+      .week-grid,
+      .booth-grid,
+      .eval-grid,
+      .brand-collab-strip {
+        grid-template-columns: 1fr;
+      }
+
+      section.deck-slide { padding: 84px 16px 60px; }
+      .tab-panel, .rundown-wrapper { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="islamic-pattern"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-badge">BSI <span class="brand-star">✦</span></span>
+        <span>FEST RAMADAN 2027</span>
+      </a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="active">Beranda</a></li>
+        <li><a href="#concept">Konsep</a></li>
+        <li><a href="#performance">Capaian & Bisnis</a></li>
+        <li><a href="#pillars">4 Pilar</a></li>
+        <li><a href="#talents">Line-Up</a></li>
+        <li><a href="#rundown">Rundown</a></li>
+        <li><a href="#routing">12 Kota</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- SLIDE 1: HERO -->
+  <section id="hero" class="deck-slide hero-slide" data-slide="1">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal visible">
+          <div class="hero-pill">
+            <span class="dot"></span>
+            Marketing Communication Group • Bank Syariah Indonesia
+          </div>
+          <h1 class="hero-title">
+            BSI FEST RAMADAN <span class="highlight-gold">2027</span><br />
+            <span class="highlight-box">Buy Local Go Global</span>
+          </h1>
+          <p class="hero-desc">
+            Raih keberkahan dan inspirasi gaya hidup halal dengan produk lokal pilihan. Menguatkan <em>brand awareness</em> BSI sekaligus membawa ekosistem <strong>Local Brand Heroes</strong> berdaya saing global.
+          </p>
+
+          <div class="hero-highlights">
+            <div class="hero-mini-card">
+              <span class="icon">🛍️</span>
+              <h4>Produk Lokal Pilihan</h4>
+            </div>
+            <div class="hero-mini-card">
+              <span class="icon">🏷️</span>
+              <h4>Promo Spesial Ramadan</h4>
+            </div>
+            <div class="hero-mini-card">
+              <span class="icon">🕌</span>
+              <h4>Inspirasi Ekosistem Halal</h4>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#concept" class="btn btn-primary">Jelajahi Presentasi →</a>
+            <a href="#routing" class="btn btn-outline">📍 Lihat Routing 12 Kota</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal stagger-2 visible">
+          <div class="hero-showcase-card">
+            <div class="big-theme-badge">
+              <span class="buy">BUY LOCAL</span>
+              <span class="go">GO GLOBAL</span>
+            </div>
+            <p style="font-size:0.9rem; opacity:0.88;">
+              Perjalanan menuju Hari Raya bersama brand lokal dan ekosistem keuangan syariah terdepan.
+            </p>
+            <div class="hero-kpi-grid">
+              <div class="hero-kpi">
+                <div class="val">12 Kota</div>
+                <div class="lbl">Brand Index Terbaik Versi Nielsen</div>
+              </div>
+              <div class="hero-kpi">
+                <div class="val">10.000</div>
+                <div class="lbl">Target Maksimal NoA per Region/Area</div>
+              </div>
+            </div>
+            <div class="hero-ecosystem-tags">
+              <span>✨ BSI Emas</span>
+              <span>🚗 BSI OTO</span>
+              <span>🏡 BSI Griya</span>
+              <span>🕋 Travel Hajj</span>
+              <span>📱 BYOND</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DNA, OBJECTIVE & BIG IDEA -->
+  <section id="concept" class="deck-slide" data-slide="2">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">DNA, Objective & Big Idea</span>
+        <h2 class="section-title">Membangun Legacy <span class="teal">Perbankan Syariah</span> untuk Brand Lokal</h2>
+        <p class="section-subtitle">
+          Ritual Ramadan menjadi momentum menyatukan pergerakan beli produk lokal (*Buy Local*) dengan narasi *Love Brand* menuju panggung internasional (*Go Global*).
+        </p>
+      </div>
+
+      <div class="dna-grid">
+        <div class="dna-card teal reveal stagger-1">
+          <span class="dna-tag">Pilar Strategi 01</span>
+          <h3>🛒 Buy Local</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Melahirkan nilai dan gerakan nyata untuk mendukung produk lokal unggulan.</p>
+          <div class="dna-flow">
+            <div class="dna-step"><span>Movement & Benefit</span><span>→</span></div>
+            <div class="dna-step"><span>Local Brand Heroes</span><span>→</span></div>
+            <div class="dna-step" style="background:rgba(0,163,157,0.14); color:var(--bsi-teal-deep);"><span>Output: BUY (Transaksi)</span><span>★</span></div>
+          </div>
+        </div>
+
+        <div class="dna-card gold reveal stagger-2">
+          <span class="dna-tag">Pilar Strategi 02</span>
+          <h3>🌐 Go Global</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Menarasikan keseriusan BSI mengangkat ekosistem brand lokal ke level global.</p>
+          <div class="dna-flow">
+            <div class="dna-step"><span>Brand Love</span><span>→</span></div>
+            <div class="dna-step"><span>Rebranding & Tumbuh di BSI</span><span>→</span></div>
+            <div class="dna-step" style="background:var(--bsi-gold-light); color:#8E5600;"><span>Output: PERSEPSI Positif</span><span>👁️</span></div>
+          </div>
+        </div>
+
+        <div class="dna-card deep reveal stagger-3">
+          <span class="dna-tag">Pilar Strategi 03</span>
+          <h3>🌙 Ramadan</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">Menjadikan perjalanan ibadah Ramadan sebagai Hari Rayanya brand lokal.</p>
+          <div class="dna-flow">
+            <div class="dna-step"><span>Ritual Ramadan</span><span>→</span></div>
+            <div class="dna-step"><span>Muslim & Inklusif</span><span>→</span></div>
+            <div class="dna-step" style="background:rgba(0,69,66,0.12); color:var(--bsi-teal-deep);"><span>Output: HARI RAYA</span><span>☪️</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dna-outcome-banner reveal">
+        <div class="dna-chain">
+          <span>📈 Number</span>
+          <span class="arrow">→</span>
+          <span>👁️ Persepsi</span>
+          <span class="arrow">→</span>
+          <span>❤️ Brand Love</span>
+        </div>
+        <div class="positioning-pills">
+          <span>💼 Sahabat Finansial</span>
+          <span>🤝 Sahabat Sosial</span>
+          <span>🤲 Sahabat Spiritual</span>
+        </div>
+      </div>
+
+      <div class="brand-collab-strip">
+        <div class="collab-box reveal stagger-1">
+          <div class="label">Nasional Brand (Contoh: Shafira)</div>
+          <h4>Elaborasi & Inspirasi</h4>
+          <p>Elaborasi dengan brand nasional untuk inspirasi pengembangan ekosistem berbasis syariah.</p>
+        </div>
+        <div class="collab-box reveal stagger-2">
+          <div class="label">Lokal Brand (Contoh: Majeed, Kanky)</div>
+          <h4>Kolaborasi Industri Halal</h4>
+          <p>Keikutsertaan brand lokal unggulan untuk bertumbuh bersama ekosistem industri halal BSI.</p>
+        </div>
+        <div class="collab-box reveal stagger-3">
+          <div class="label">Kurasi Spesial (Contoh: Buttonscarves)</div>
+          <h4>Special Curated Program</h4>
+          <p>Program spesial bagi brand terkurasi di panggung utama BSI Fest Ramadan 2027.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: CAPAIAN 2026 & POTENSIAL BISNIS -->
+  <section id="performance" class="deck-slide dark-band" data-slide="3">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Benchmark Capaian 2026</span>
+        <h2 class="section-title">Rekam Jejak <span class="gold">BSI Fest Ramadan 2026</span></h2>
+        <p class="section-subtitle">
+          Fondasi kesuksesan tahun sebelumnya di 9 kota besar menjadi tolok ukur ekspansi ke 12 kota pada tahun 2027.
+        </p>
+      </div>
+
+      <div class="achievement-hero reveal">
+        <div>
+          <div style="font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; opacity:0.8; margin-bottom:6px;">
+            Total Pencapaian Transaksi BSI Fest Ramadan 2026
+          </div>
+          <div class="achievement-amount" id="totalRpCounter">Rp 2.639.881.417.408,-</div>
+          <div style="font-size:0.9rem; opacity:0.82; margin-top:8px;">
+            Tersebar di 9 Mal Utama Indonesia (19 Februari – 15 Maret 2026)
+          </div>
+        </div>
+        <div class="achievement-noa">
+          <div style="font-size:0.8rem; text-transform:uppercase; opacity:0.8;">Total NoA Tercapai</div>
+          <div class="num" id="totalNoaCounter">11.934</div>
+          <div style="font-size:0.78rem; color:var(--bsi-gold); font-weight:700;">Net Operating Asset</div>
+        </div>
+      </div>
+
+      <div class="cities-2026-grid" id="cities2026Grid">
+        <!-- Diisi oleh JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: POTENSIAL BISNIS (PRE, EVENT, POST) -->
+  <section id="business" class="deck-slide" data-slide="4">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Strategi Akuisisi & Konversi</span>
+        <h2 class="section-title">Potensial Bisnis <span class="teal">End-to-End</span></h2>
+        <p class="section-subtitle">
+          Skema monetisasi terstruktur mulai dari aktivasi nasabah prioritas sebelum acara hingga rekapitulasi prospek pasca-acara.
+        </p>
+      </div>
+
+      <div class="biz-grid">
+        <div class="biz-card reveal stagger-1">
+          <span class="biz-phase">1. PRE-EVENT</span>
+          <h3>Program Nasabah Prioritas</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            <em>Special treatment</em> untuk nasabah prioritas dan terpilih melalui mekanisme Top Up dana.
+          </p>
+          <ul class="biz-list">
+            <li>🎙️ <strong>Meet & Greet Ustad Nasional:</strong><br/>Top Up Dana (100 Nasabah × Rp 150 Juta)</li>
+            <li>🎸 <strong>Meet & Greet Artis Nasional:</strong><br/>Top Up Dana (100 Nasabah × Rp 150 Juta)</li>
+          </ul>
+        </div>
+
+        <div class="biz-card reveal stagger-2">
+          <span class="biz-phase" style="background:var(--bsi-gold); color:#533200;">2. EVENT DAY</span>
+          <h3>Transaksional On-Site</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Konversi penjualan produk unggulan BSI dan program khusus Regional Office (RO) di tiap kota.
+          </p>
+          <ul class="biz-list">
+            <li>🪙 BSI EMAS (Tabungan & Cicil Emas)</li>
+            <li>🚗 BSI OTO & BSI Griya</li>
+            <li>🕋 BSI Travel Hajj & Umra</li>
+            <li>💳 BSI Multiguna</li>
+          </ul>
+        </div>
+
+        <div class="biz-card reveal stagger-3">
+          <span class="biz-phase" style="background:var(--bsi-teal-deep);">3. POST-EVENT</span>
+          <h3>Potensial Prospek Nasabah</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Penarikan data transaksi tiap Region/Area 1 minggu setelah pelaksanaan untuk pencatatan sistem.
+          </p>
+          <ul class="biz-list">
+            <li>📊 Rekapitulasi Total NoA</li>
+            <li>👥 Jumlah Pengunjung (NTB & ETB)</li>
+            <li>🔁 Follow-up Pipeline Nasabah</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: 4 PILAR EVENT -->
+  <section id="pillars" class="deck-slide" style="background:#EEF6F6;" data-slide="5">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Arsitektur Program</span>
+        <h2 class="section-title">4 Pilar Utama <span class="teal">BSI Fest Ramadan 2027</span></h2>
+        <p class="section-subtitle">Klik masing-masing pilar di bawah ini untuk melihat rincian aktivasi dan produk yang dihadirkan.</p>
+      </div>
+
+      <div class="tabs-nav reveal">
+        <button class="tab-btn active" data-tab="market">🏪 1. Market</button>
+        <button class="tab-btn" data-tab="faith">🎤 2. Faith & Entertainment</button>
+        <button class="tab-btn" data-tab="charity">🤲 3. Charity</button>
+        <button class="tab-btn" data-tab="family">👨‍👩‍👧‍👦 4. Family Gathering</button>
+      </div>
+
+      <!-- TAB 1: MARKET -->
+      <div class="tab-panel active" id="tab-market">
+        <div class="pillar-grid">
+          <div>
+            <h3 style="font-size:1.5rem; font-weight:800; color:var(--bsi-teal-deep); margin-bottom:10px;">Market & Product Expo</h3>
+            <p style="color:var(--text-muted); margin-bottom:18px;">
+              Produk utama Bank Syariah Indonesia sebagai <em>mandatory program</em> dengan menghadirkan aktivitas pemasaran dan edukasi keuangan syariah:
+            </p>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px; font-weight:600;">
+              <li>✅ Expo produk dan layanan unggulan BSI</li>
+              <li>✅ Konsultasi dan edukasi keuangan syariah</li>
+              <li>✅ Layanan Emas – OTO – Griya – Haji & Umroh</li>
+              <li>✅ Bazaar & Kurasi Local Brand Pilihan</li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-weight:800; color:var(--bsi-teal-dark); margin-bottom:6px;">Produk & Layanan Mandatory:</h4>
+            <div class="product-chips">
+              <span class="product-chip">🪙 BSI Tabungan Emas</span>
+              <span class="product-chip gold">✨ BSI Cicil Emas</span>
+              <span class="product-chip">📱 Aktivasi BYOND</span>
+              <span class="product-chip gold">🚗 BSI OTO</span>
+              <span class="product-chip">🏡 BSI Griya</span>
+              <span class="product-chip gold">🕋 BSI Travel Hajj & Umra</span>
+              <span class="product-chip">💼 BSI Multiguna</span>
+              <span class="product-chip gold">💳 BSI Hasanah & Lyfe Card</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: FAITH & ENTERTAINMENT -->
+      <div class="tab-panel" id="tab-faith">
+        <h3 style="font-size:1.5rem; font-weight:800; color:var(--bsi-teal-deep); margin-bottom:8px;">Faith & Entertainment</h3>
+        <p style="color:var(--text-muted); margin-bottom:22px;">
+          Menginspirasi spiritualitas melalui pengalaman Ramadan yang bermakna—memadukan talkshow literasi, fashion show modest lokal, tausiyah, dan hiburan musik nasional.
+        </p>
+        <div class="subprogram-cols">
+          <div class="subprogram-box">
+            <h4>📅 Reguler Program (Daily)</h4>
+            <ul>
+              <li>Talkshow Marketing Program & Literasi Syariah</li>
+              <li>Fashion Show Muslimah & Perlombaan RO</li>
+              <li>Islamic Musik Hadro / Marawis Performance</li>
+              <li>Live Music Acoustic</li>
+              <li>Tausiah Ramadan</li>
+              <li>Games Interaktif Audience</li>
+            </ul>
+          </div>
+          <div class="subprogram-box" style="background:var(--bsi-gold-light);">
+            <h4 style="color:#8E5600; border-color:rgba(248,173,60,0.35);">🌟 Weekend Program (Peak)</h4>
+            <ul>
+              <li>Buka Bersama & Gathering Nasabah Prioritas</li>
+              <li>Tausiah Ustad Nasional (Media Attention)</li>
+              <li>Band / Artis Nasional Performance</li>
+              <li>Showcase & Trunk Show Local Brand Heroes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CHARITY -->
+      <div class="tab-panel" id="tab-charity">
+        <div class="pillar-grid">
+          <div>
+            <h3 style="font-size:1.5rem; font-weight:800; color:var(--bsi-teal-deep); margin-bottom:10px;">Charity — Berbagi Berkah Ramadan</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+              Menjadikan Ramadan sebagai ritual ibadah sosial bersama program <strong>BSI Maslahat</strong> dan kolaborasi merek lokal lintas generasi (seperti sepatu/fesyen lokal) untuk membahagiakan anak yatim.
+            </p>
+          </div>
+          <div class="product-chips" style="margin-top:0;">
+            <span class="product-chip gold">💛 Santunan Anak Yatim</span>
+            <span class="product-chip">👕 Belanja Pakaian Anak Yatim (Local Brand)</span>
+            <span class="product-chip">🍱 Berbagi Takjil Harian</span>
+            <span class="product-chip gold">🤲 Donasi Program BSI Maslahat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FAMILY GATHERING -->
+      <div class="tab-panel" id="tab-family">
+        <div class="pillar-grid">
+          <div>
+            <h3 style="font-size:1.5rem; font-weight:800; color:var(--bsi-teal-deep); margin-bottom:10px;">Family Gathering Insan & Nasabah BSI</h3>
+            <p style="color:var(--text-muted);">
+              <em>Mandatory program</em> kebersamaan keluarga besar Insan BSI, komunitas Ramadan, serta nasabah prioritas sebagai suplemen penguat silaturahmi di setiap kota.
+            </p>
+          </div>
+          <div class="subprogram-box">
+            <h4>Aktivitas Utama</h4>
+            <ul>
+              <li>Family Gathering Activities by Regional Office (RO)</li>
+              <li>Meet & Greet with National Ustadz & Artists</li>
+              <li>Priority Customer Gathering</li>
+              <li>Ramadan Community Engagement</li>
+              <li>BSI Customer & Family Engagement</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: TALENT & SEGMENT TARGET -->
+  <section id="talents" class="deck-slide" data-slide="6">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Line-Up & Target Audiens</span>
+        <h2 class="section-title">Talent, Ustadz & <span class="gold">Segment Target 2027</span></h2>
+        <p class="section-subtitle">Kolaborasi musisi papan atas, pendakwah populer, serta amplifikasi <em>Homeless Media</em> & KOL lokal di setiap kota.</p>
+      </div>
+
+      <div class="filter-pills reveal">
+        <button class="filter-pill active" data-filter="all">Semua (16)</button>
+        <button class="filter-pill" data-filter="music">🎸 Musisi & Band (11)</button>
+        <button class="filter-pill" data-filter="ustadz">🕌 Ustadz Nasional (5)</button>
+      </div>
+
+      <div class="talent-grid" id="talentGrid">
+        <!-- Diisi via JS -->
+      </div>
+
+      <div class="segment-grid">
+        <div class="segment-card reveal stagger-1">
+          <span class="segment-badge" style="background:var(--bsi-red);">GEN Z</span>
+          <h4>Lifestyle Syariah</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Mengedukasi dan menjadikan BSI bagian dari gaya hidup syariah serta menghadirkan solusi finansial kekinian.</p>
+        </div>
+        <div class="segment-card reveal stagger-2">
+          <span class="segment-badge" style="background:var(--bsi-teal);">MILENIALS</span>
+          <h4>Amplifikasi Media & KOL</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Amplifikasi performa panggung melalui <em>Homeless Media</em>, media lokal, KOL, dan influencer tiap kota.</p>
+        </div>
+        <div class="segment-card reveal stagger-3">
+          <span class="segment-badge" style="background:var(--bsi-gold); color:#533200;">NASABAH</span>
+          <h4>ETB, NTB & BYOND</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Menjadikan nasabah sebagai <em>supporting target</em> bisnis BSI dan pengguna aktif BYOND (ETB & NTB).</p>
+        </div>
+        <div class="segment-card reveal stagger-4">
+          <span class="segment-badge" style="background:var(--bsi-teal-deep);">MASYARAKAT UMUM</span>
+          <h4>Pemerataan Awareness</h4>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Meningkatkan pemerataan <em>brand awareness</em> BSI & produk kolaborasi brand lokal di kota index terbaik Nielsen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: RUNDOWN HARIAN -->
+  <section id="rundown" class="deck-slide" style="background:#EEF6F6;" data-slide="7">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Susunan Acara</span>
+        <h2 class="section-title">Rundown Program <span class="teal">4 Hari (Kamis – Minggu)</span></h2>
+        <p class="section-subtitle">
+          Sepanjang hari berlangsung BSI Product Expo, Local Brand Exhibition, Booth Activation, Redemption, Ramadan Community, dan pembagian paket berbuka.
+        </p>
+      </div>
+
+      <div class="tabs-nav reveal">
+        <button class="tab-btn active" data-day="day1">Hari 1 • Kamis</button>
+        <button class="tab-btn" data-day="day2">Hari 2 • Jumat</button>
+        <button class="tab-btn" data-day="day3">Hari 3 • Sabtu</button>
+        <button class="tab-btn" data-day="day4">Hari 4 • Minggu</button>
+      </div>
+
+      <div class="rundown-wrapper reveal">
+        <div id="rundownHeader" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+          <h3 style="font-size:1.35rem; font-weight:800; color:var(--bsi-teal-deep);">Hari 1 (Kamis) — Opening & Kids/Family</h3>
+          <span style="background:var(--bsi-gold-light); color:#8E5600; font-weight:800; padding:6px 14px; border-radius:999px; font-size:0.8rem;">Highlight: Da'i Cilik & Fashion Show Anak</span>
+        </div>
+        <div class="rundown-timeline" id="rundownTimeline">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: ROUTING PLAN 12 KOTA & DESAIN ZONA -->
+  <section id="routing" class="deck-slide" data-slide="8">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Jadwal & Lokasi • Awal Ramadan 1448 H (8 Feb 2027)</span>
+        <h2 class="section-title">Routing Plan <span class="gold">12 Kota di Indonesia</span></h2>
+        <p class="section-subtitle">Digelar serentak bertahap dalam 3 minggu (11 – 28 Februari 2027) di mal atrium dan lokasi ikonik terbaik.</p>
+      </div>
+
+      <div class="filter-pills reveal">
+        <button class="filter-pill active" data-week="all">Semua Minggu (12 Kota)</button>
+        <button class="filter-pill" data-week="1">Week 1 (11–14 Feb 2027)</button>
+        <button class="filter-pill" data-week="2">Week 2 (18–21 Feb 2027)</button>
+        <button class="filter-pill" data-week="3">Week 3 (25–28 Feb 2027)</button>
+      </div>
+
+      <div class="week-grid" id="routingGrid">
+        <!-- Diisi via JS -->
+      </div>
+
+      <div style="margin-top:56px;">
+        <div class="section-header reveal" style="margin-bottom:24px;">
+          <span class="eyebrow">3D Venue Design & Merchandise</span>
+          <h3 class="section-title" style="font-size:1.8rem;">Zona Booth Atrium & <span class="teal">Souvenir Transaksi</span></h3>
+        </div>
+        <div class="booth-grid">
+          <div class="booth-card reveal stagger-1">
+            <div class="booth-icon">⛩️</div>
+            <h4>Main Gate & Panggung Utama</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Gerbang ikonik struktur rangka kuning-teal dan panggung LED lebar bertema 3D <em>Buy Local Go Global</em>.</p>
+          </div>
+          <div class="booth-card reveal stagger-2">
+            <div class="booth-icon">🚗</div>
+            <h4>Booth BSI OTO & BSI Gold</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Display unit kendaraan promo DP 0%/margin spesial, serta etalase khusus BSI Bank Emas.</p>
+          </div>
+          <div class="booth-card reveal stagger-3">
+            <div class="booth-icon">🕋</div>
+            <h4>Lounge BSI, Haji Umroh & Tenant</h4>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-top:6px;">Area konsultasi BYOND & Haji Umroh, ditambah deretan booth merah modular untuk Local Brand Heroes.</p>
+          </div>
+        </div>
+
+        <div class="dna-outcome-banner reveal" style="margin-top:24px; padding:22px 28px;">
+          <div>
+            <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--bsi-gold); font-weight:800;">Compliment With Transaction</div>
+            <div style="font-size:1.15rem; font-weight:800;">Merchandise Eksklusif BSI Fest Ramadan 2027</div>
+          </div>
+          <div class="positioning-pills">
+            <span>👜 Tote Bag Buy Local Go Global</span>
+            <span>✉️ 1 Box Amplop Lebaran</span>
+            <span>🥤 Tumbler Edisi 2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: TIMELINE PRODUKSI & EVALUASI -->
+  <section id="timeline" class="deck-slide" style="background:#EEF6F6;" data-slide="9">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Appendix & Technical Execution</span>
+        <h2 class="section-title">Master Timeline & <span class="teal">Operasional Venue</span></h2>
+        <p class="section-subtitle">Persiapan produksi dimulai sejak H-45 (Kick Off, Site Visit, Desain, Fabrikasi) hingga pemanfaatan venue 7 hari penuh di mal.</p>
+      </div>
+
+      <div class="timeline-table-wrap reveal">
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Periode</th>
+              <th>Aktivitas Utama</th>
+              <th>Detail Pekerjaan di Venue Mall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Senin</strong></td>
+              <td><span class="period-badge">H-3</span></td>
+              <td>Loading In & Installation</td>
+              <td>Mobilisasi material, unloading, konstruksi booth, pemasangan struktur utama dan stage.</td>
+            </tr>
+            <tr>
+              <td><strong>Selasa</strong></td>
+              <td><span class="period-badge">H-2</span></td>
+              <td>Booth Installation & Production</td>
+              <td>Penyelesaian konstruksi, instalasi furniture, backdrop, signage, branding, dan equipment.</td>
+            </tr>
+            <tr>
+              <td><strong>Rabu</strong></td>
+              <td><span class="period-badge">H-1</span></td>
+              <td>Final Touch & Handover</td>
+              <td>Finishing, penataan produk, instalasi audiovisual, electrical checking, cleaning, simulasi operasional, & final handover.</td>
+            </tr>
+            <tr>
+              <td><strong>Kamis</strong></td>
+              <td><span class="period-badge" style="background:var(--bsi-teal); color:#fff;">H</span></td>
+              <td>Event Day 1</td>
+              <td>Opening Ceremony, Media Gathering & Press Conference, Program Harian.</td>
+            </tr>
+            <tr>
+              <td><strong>Jumat</strong></td>
+              <td><span class="period-badge" style="background:var(--bsi-teal); color:#fff;">H+1</span></td>
+              <td>Event Day 2</td>
+              <td>Community Meetup, Pitch Deck / Inspirasi Local Brand, & Community Iftar.</td>
+            </tr>
+            <tr>
+              <td><strong>Sabtu</strong></td>
+              <td><span class="period-badge" style="background:var(--bsi-teal); color:#fff;">H+2</span></td>
+              <td>Event Day 3</td>
+              <td>Charity Program, Tausiah Ustad Nasional & Guest Star Performance.</td>
+            </tr>
+            <tr>
+              <td><strong>Minggu</strong></td>
+              <td><span class="period-badge" style="background:var(--bsi-teal-deep); color:#fff;">H+3</span></td>
+              <td>Event Day 4 & Dismantling</td>
+              <td>Charity Program, Tausiah, Guest Star Performance, dilanjutkan pembongkaran & clear area pada malam hari.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="eval-grid">
+        <div class="eval-card reveal stagger-1">
+          <span class="emoji">📊</span>
+          <h4>Sales / Activation Report</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Rekonsiliasi harian total penjualan & aktivasi produk pasca-jam operasional.</p>
+        </div>
+        <div class="eval-card reveal stagger-2">
+          <span class="emoji">📦</span>
+          <h4>Stock Report</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Kontrol inventaris & stok di penyimpanan stan maupun penyimpanan bergerak.</p>
+        </div>
+        <div class="eval-card reveal stagger-3">
+          <span class="emoji">👥</span>
+          <h4>Visitor & Engagement</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Pencatatan traffic pengunjung harian, peserta acara & interaksi booth.</p>
+        </div>
+        <div class="eval-card reveal stagger-4">
+          <span class="emoji">⚙️</span>
+          <h4>Operational Report</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Evaluasi teknis panggung, kelistrikan, keamanan, serta kesiapan tim lapangan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h3>PT Bank Syariah Indonesia Tbk — Marketing Communication Group</h3>
+    <p style="font-size:0.9rem;">BSI Fest Ramadan 2027 • Buy Local Go Global</p>
+    <p style="font-size:0.8rem; opacity:0.7; margin-top:10px;">www.bankbsi.co.id • Call 14040 • @banksyariahindonesia @lifewithbsi</p>
+  </footer>
+
+  <!-- FLOATING DECK NAVIGATION -->
+  <div class="deck-controls" title="Gunakan tombol panah ← / → untuk berpindah slide">
+    <button id="prevSlide" aria-label="Slide Sebelumnya">←</button>
+    <span class="slide-counter" id="slideCounter">01 / 09</span>
+    <button id="nextSlide" aria-label="Slide Berikutnya">→</button>
+    <button id="fullscreenBtn" aria-label="Layar Penuh" title="Layar Penuh">⛶</button>
+  </div>
+
+  <script>
+    // 1. Data Capaian 2026
+    const cities2026 = [
+      { city: "Makassar", mall: "Trans Studio Mall", date: "12–15 Mar 2026", visitors: "3.456", noa: "6.785", rp: "Rp 794.721.713.355", pct: 100 },
+      { city: "Palembang", mall: "Palembang Indah Mal", date: "5–8 Mar 2026", visitors: "34.054", noa: "332", rp: "Rp 577.621.132.564", pct: 73 },
+      { city: "Balikpapan", mall: "Pentacity Mall", date: "12–15 Mar 2026", visitors: "3.126", noa: "873", rp: "Rp 513.944.404.263", pct: 65 },
+      { city: "Medan", mall: "Deli Park Mall", date: "26 Feb–1 Mar 2026", visitors: "7.111", noa: "789", rp: "Rp 187.425.298.367", pct: 24 },
+      { city: "Jakarta", mall: "Bintaro Exchange", date: "26 Feb–1 Mar 2026", visitors: "5.126", noa: "310", rp: "Rp 157.100.528.398", pct: 20 },
+      { city: "Surabaya", mall: "Tunjungan Plaza", date: "19–22 Feb 2026", visitors: "8.467", noa: "869", rp: "Rp 112.387.003.388", pct: 14 },
+      { city: "Bandung", mall: "Trans Studio Mal", date: "12–15 Mar 2026", visitors: "3.299", noa: "926", rp: "Rp 95.944.478.393", pct: 12 },
+      { city: "Yogyakarta", mall: "Ambarukmo Plaza", date: "26 Feb–1 Mar 2026", visitors: "5.547", noa: "237", rp: "Rp 71.463.432.399", pct: 9 },
+      { city: "Bogor", mall: "Cibinong City Mall", date: "26 Feb–1 Mar 2026", visitors: "6.310", noa: "351", rp: "Rp 67.596.224.344", pct: 8 }
+    ];
+
+    const citiesGrid = document.getElementById("cities2026Grid");
+    cities2026.forEach((c, idx) => {
+      citiesGrid.innerHTML += `
+        <div class="city-2026-card reveal" style="transition-delay:${(idx % 3) * 0.08}s">
+          <div class="top">
+            <div>
+              <h4>${c.city}</h4>
+              <div class="mall">${c.mall}</div>
+            </div>
+            <span class="noa-pill">${c.noa} NoA</span>
+          </div>
+          <div class="rp">${c.rp}</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${c.pct}%"></div></div>
+          <div class="meta">
+            <span>👥 ${c.visitors} Pengunjung</span>
+            <span>📅 ${c.date}</span>
+          </div>
+        </div>
+      `;
+    });
+
+    // 2. Data Talents
+    const talents = [
+      { name: "Nidji", role: "Band Nasional", type: "music", initials: "NJ" },
+      { name: "D'Masiv", role: "Band Nasional", type: "music", initials: "DM" },
+      { name: "Ungu", role: "Band Nasional", type: "music", initials: "UG" },
+      { name: "Gigi", role: "Band Nasional", type: "music", initials: "GG" },
+      { name: "Kotak Band", role: "Band Nasional", type: "music", initials: "KT" },
+      { name: "Ivan Seventeen", role: "Artis Nasional", type: "music", initials: "IS" },
+      { name: "Opick", role: "Musisi Religi", type: "music", initials: "OP" },
+      { name: "Haddad Alwi", role: "Musisi Religi", type: "music", initials: "HA" },
+      { name: "Adrian Khalif", role: "Solois Nasional", type: "music", initials: "AK" },
+      { name: "Raim Laode", role: "Musisi & Komika", type: "music", initials: "RL" },
+      { name: "Enau'", role: "Musisi / Band", type: "music", initials: "EN" },
+      { name: "Ust. Hilman Fauzi", role: "Ustadz Nasional", type: "ustadz", initials: "HF" },
+      { name: "Habib Husein Ja'far", role: "Pendakwah Nasional", type: "ustadz", initials: "HJ" },
+      { name: "Ust. Oemar Mita", role: "Ustadz Nasional", type: "ustadz", initials: "OM" },
+      { name: "Ust. Lukmanul Hakim", role: "Ustadz Nasional", type: "ustadz", initials: "LH" },
+      { name: "Ust. Dennis Lim", role: "Ustadz Nasional", type: "ustadz", initials: "DL" }
+    ];
+
+    const talentGrid = document.getElementById("talentGrid");
+    function renderTalents(filter = "all") {
+      talentGrid.innerHTML = "";
+      const list = filter === "all" ? talents : talents.filter(t => t.type === filter);
+      list.forEach(t => {
+        talentGrid.innerHTML += `
+          <div class="talent-card" data-type="${t.type}" style="animation:fadeSlideIn 0.35s ease">
+            <div class="talent-avatar">${t.initials}</div>
+            <h4>${t.name}</h4>
+            <span>${t.role}</span>
+          </div>
+        `;
+      });
+    }
+    renderTalents();
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTalents(btn.dataset.filter);
+      });
+    });
+
+    // 3. Data Rundown 4 Hari
+    const rundowns = {
+      day1: {
+        title: "Hari 1 (Kamis) — Opening & Kids/Family Day",
+        badge: "Highlight: Da'i Cilik & Fashion Show Anak",
+        items: [
+          { time: "10.00 – 12.00", act: "Exhibition & Booth Activation", hi: false },
+          { time: "12.00 – 13.00", act: "Break Dzuhur", hi: false },
+          { time: "13.00 – 14.00", act: "Program Talkshow RO", hi: false },
+          { time: "14.00 – 15.00", act: "Program Da'i Cilik", hi: true },
+          { time: "15.00 – 15.30", act: "Break Ashar", hi: false },
+          { time: "15.30 – 16.30", act: "Lomba Fashion Show Anak", hi: true },
+          { time: "16.30 – 17.20", act: "Acoustic Band Performance", hi: false },
+          { time: "17.20 – 18.00", act: "Tausiyah Ramadan, Pembagian Takjil & Buka Puasa Bersama", hi: true },
+          { time: "19.00 – 19.05", act: "Closing Program", hi: false },
+          { time: "19.05 – 19.45", act: "Music Acoustic", hi: false }
+        ]
+      },
+      day2: {
+        title: "Hari 2 (Jumat) — Local Brand Innovation & Business Day",
+        badge: "Highlight: Pitch Deck & Inspirasi Local Brand Heroes",
+        items: [
+          { time: "10.00 – 12.00", act: "Exhibition & Booth Activation", hi: false },
+          { time: "12.00 – 13.00", act: "Break & Sholat Jumat", hi: false },
+          { time: "13.00 – 14.00", act: "Program Talkshow RO", hi: false },
+          { time: "14.00 – 15.00", act: "Program Pitch Deck Kompetisi Ide Bisnis", hi: true },
+          { time: "15.00 – 15.30", act: "Break Ashar", hi: false },
+          { time: "15.30 – 16.30", act: "Expert Talk: Inspirasi Local Brand Heroes", hi: true },
+          { time: "16.30 – 17.20", act: "Acoustic Band Performance", hi: false },
+          { time: "17.20 – 18.00", act: "Tausiyah Ramadan, Pembagian Takjil & Buka Puasa Bersama", hi: true },
+          { time: "19.00 – 19.05", act: "Closing Program", hi: false },
+          { time: "19.05 – 19.45", act: "Music Acoustic", hi: false }
+        ]
+      },
+      day3: {
+        title: "Hari 3 (Sabtu) — Modest Fashion, Hadroh & Tausiah Peak",
+        badge: "Highlight: Penampilan Hadroh & Ustadz Nasional",
+        items: [
+          { time: "10.00 – 12.00", act: "Exhibition & Booth Activation", hi: false },
+          { time: "12.00 – 13.00", act: "Break Dzuhur", hi: false },
+          { time: "13.00 – 14.00", act: "Program Talkshow RO", hi: false },
+          { time: "14.00 – 15.00", act: "Showcase Local Brand & Fashion Show", hi: true },
+          { time: "15.00 – 15.30", act: "Break Ashar", hi: false },
+          { time: "15.30 – 16.00", act: "Acoustic Band", hi: false },
+          { time: "16.00 – 17.00", act: "Penampilan Musik Islami Hadroh / Marawis", hi: true },
+          { time: "17.00 – 18.00", act: "Tausiyah Ustad Nasional, Pembagian Takjil & Buka Bersama", hi: true },
+          { time: "19.00 – 19.05", act: "Closing Program", hi: false },
+          { time: "19.05 – 19.45", act: "Music Acoustic", hi: false }
+        ]
+      },
+      day4: {
+        title: "Hari 4 (Minggu) — Family Gathering & Grand Closing",
+        badge: "Highlight: Closing Ceremony & Artis Nasional",
+        items: [
+          { time: "10.00 – 12.00", act: "Exhibition & Booth Activation", hi: false },
+          { time: "12.00 – 13.00", act: "Break Dzuhur", hi: false },
+          { time: "13.00 – 14.00", act: "Program Talkshow RO", hi: false },
+          { time: "14.00 – 15.00", act: "Gathering BSI & Nasabah Prioritas", hi: true },
+          { time: "15.00 – 15.30", act: "Break Ashar", hi: false },
+          { time: "15.30 – 16.00", act: "Acoustic Band", hi: false },
+          { time: "16.00 – 17.00", act: "Closing Ceremony BSI Fest Ramadan 2027", hi: true },
+          { time: "17.00 – 18.00", act: "Special Performance Artis Nasional, Takjil & Buka Bersama", hi: true },
+          { time: "19.00 – 19.05", act: "Closing Program", hi: false },
+          { time: "19.05 – 19.45", act: "Music Acoustic & Clear Area", hi: false }
+        ]
+      }
+    };
+
+    function renderRundown(dayKey) {
+      const data = rundowns[dayKey];
+      document.getElementById("rundownHeader").innerHTML = `
+        <h3 style="font-size:1.35rem; font-weight:800; color:var(--bsi-teal-deep);">${data.title}</h3>
+        <span style="background:var(--bsi-gold-light); color:#8E5600; font-weight:800; padding:6px 14px; border-radius:999px; font-size:0.8rem;">${data.badge}</span>
+      `;
+      const container = document.getElementById("rundownTimeline");
+      container.innerHTML = "";
+      data.items.forEach(item => {
+        container.innerHTML += `
+          <div class="rundown-item ${item.hi ? "highlight" : ""}" style="animation:fadeSlideIn 0.35s ease">
+            <span class="rundown-time">${item.time}</span>
+            <span class="rundown-act">${item.act}</span>
+          </div>
+        `;
+      });
+    }
+    renderRundown("day1");
+
+    document.querySelectorAll("[data-day]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-day]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRundown(btn.dataset.day);
+      });
+    });
+
+    // 4. Routing Plan 12 Kota
+    const routingData = [
+      { week: "1", date: "11 – 14 Feb 2027", city: "Surabaya", mall: "Royal Plaza", cls: "w1" },
+      { week: "1", date: "11 – 14 Feb 2027", city: "Jakarta 2 (Bogor)", mall: "AEON Mall Sentul City", cls: "w1" },
+      { week: "1", date: "11 – 14 Feb 2027", city: "Aceh", mall: "Lapangan Blang Padang", cls: "w1" },
+      { week: "1", date: "11 – 14 Feb 2027", city: "Balikpapan", mall: "Central Park Borneo", cls: "w1" },
+      { week: "2", date: "18 – 21 Feb 2027", city: "Lombok", mall: "Lombok Epicentrum Mal", cls: "w2" },
+      { week: "2", date: "18 – 21 Feb 2027", city: "Jakarta 3 (Bekasi)", mall: "Grand Metropolitan Bekasi", cls: "w2" },
+      { week: "2", date: "18 – 21 Feb 2027", city: "Medan", mall: "Deli Park Mall", cls: "w2" },
+      { week: "2", date: "18 – 21 Feb 2027", city: "Makassar", mall: "Trans Studio Mall", cls: "w2" },
+      { week: "3", date: "25 – 28 Feb 2027", city: "Bandung", mall: "Summarecon Mall Bandung", cls: "w3" },
+      { week: "3", date: "25 – 28 Feb 2027", city: "Jakarta 1", mall: "Grand Indonesia", cls: "w3" },
+      { week: "3", date: "25 – 28 Feb 2027", city: "Palembang", mall: "Palembang Indah Mall", cls: "w3" },
+      { week: "3", date: "25 – 28 Feb 2027", city: "Semarang", mall: "23 Mall Semarang", cls: "w3" }
+    ];
+
+    const routingGrid = document.getElementById("routingGrid");
+    function renderRouting(week = "all") {
+      routingGrid.innerHTML = "";
+      const list = week === "all" ? routingData : routingData.filter(r => r.week === week);
+      list.forEach(r => {
+        routingGrid.innerHTML += `
+          <div class="venue-card" style="animation:fadeSlideIn 0.35s ease">
+            <div>
+              <span class="venue-week-tag ${r.cls}">WEEK ${r.week}</span>
+              <h4>${r.city}</h4>
+              <div class="mall-name">📍 ${r.mall}</div>
+            </div>
+            <div class="date-line">📅 ${r.date}</div>
+          </div>
+        `;
+      });
+    }
+    renderRouting();
+
+    document.querySelectorAll("[data-week]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-week]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderRouting(btn.dataset.week);
+      });
+    });
+
+    // 5. Tab 4 Pilar
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 6. Mobile Menu
+    const mobileToggle = document.getElementById("mobileToggle");
+    const navLinks = document.getElementById("navLinks");
+    mobileToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // 7. Scroll Reveal & Slide Counter + Keyboard Presentation Navigation
+    const slides = Array.from(document.querySelectorAll("section.deck-slide"));
+    const slideCounter = document.getElementById("slideCounter");
+    let currentSlideIndex = 0;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const slideObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const num = parseInt(entry.target.dataset.slide, 10);
+          currentSlideIndex = num - 1;
+          slideCounter.textContent = `0${num} / 0${slides.length}`;
+          const id = entry.target.getAttribute("id");
+          document.querySelectorAll(".nav-links a").forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    slides.forEach(s => slideObserver.observe(s));
+
+    function goToSlide(idx) {
+      const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+      slides[clamped].scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("prevSlide").addEventListener("click", () => goToSlide(currentSlideIndex - 1));
+    document.getElementById("nextSlide").addEventListener("click", () => goToSlide(currentSlideIndex + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") goToSlide(currentSlideIndex + 1);
+      if (e.key === "ArrowLeft") goToSlide(currentSlideIndex - 1);
+    });
+
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Scroll Progress Bar
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress").style.width = `${progress}%`;
+    });
+  </script>
+</body>
+</html>

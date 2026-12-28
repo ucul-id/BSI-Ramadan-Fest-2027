@@ -1,0 +1,6 @@
+{
+  "name": "BSI Fest Ramadan 2027 — Buy Local Go Global",
+  "description": "Aplikasi presentasi interaktif resmi untuk event BSI Fest Ramadan 2027 (Bank Syariah Indonesia, Marketing Communication Group) dengan dual mode scroll & presentasi serta editor konten dan foto lokal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
